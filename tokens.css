@@ -1,0 +1,30 @@
+/* ===== الهوية البصرية (المصدر الوحيد للألوان والخطوط) ===== */
+:root{
+  /* العلامة: كحلي + ذهبي + عاجي */
+  --navy:#152238;      /* الكحلي الأساسي */
+  --navy2:#26406b;     /* كحلي أفتح للتدرجات */
+  --deep:#0c1626;      /* الكحلي الغامق (الخلفيات والنصوص القوية) */
+  --gold:#b8902f;      /* الذهبي */
+  --gold2:#e2c077;     /* الذهبي الفاتح */
+  --gold-soft:#f3e8ce; /* خلفية ذهبية هادئة */
+  --gold-ink:#7c5c13;  /* نص ذهبي قابل للقراءة */
+  --bg:#fbf7ee;        /* العاجي (خلفية الصفحات) */
+  --card:#fffdf8;      /* خلفية الكروت */
+  --line:#e7dfcc;      /* الحدود */
+  --ink:#1b2432;       /* النص الأساسي */
+  --mute:#5c6673;      /* النص الثانوي */
+  /* أسماء متوافقة مع بقية الملفات */
+  --wine:var(--navy); --wine2:var(--navy2); --b1:var(--navy); --b2:var(--navy2); --b0:var(--deep);
+  --primary:var(--navy); --primary-hover:var(--navy2); --primary-dark:var(--deep);
+  --bg-card:var(--card); --gold-light:var(--gold-soft);
+  --text:var(--ink); --text-muted:var(--mute); --muted:var(--mute); --border:var(--line);
+  --navy-alias:var(--navy); --cream:var(--bg); --paper:var(--card);
+  --green:#2f6b3d; --red:#8d2f2f; --gold-l:var(--gold2); --blue:#6b6a3a;
+  /* الظلال والحركة */
+  --sh:0 10px 30px #15223814; --shadow:0 8px 28px #15223814; --shadow-lg:0 20px 50px #15223824;
+  --radius:16px; --radius-lg:24px;
+  --ease:cubic-bezier(.2,.8,.2,1); --spring:cubic-bezier(.3,1.5,.5,1);
+  /* الخطوط */
+  --font-body:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-head:"Reem Kufi",Cairo,system-ui,sans-serif;
+}
