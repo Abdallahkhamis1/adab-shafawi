@@ -1,0 +1,153 @@
+/* ===== صفحة الشفوي — تحرير مجلة أدبية: كحلي + عاجي + ذهبي، بلا كروت ولا زوايا مدورة ===== */
+*{box-sizing:border-box;border-radius:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:clip}
+body{margin:0;color:var(--navy);font-family:var(--font-body);font-size:17px;line-height:1.9;background:var(--bg);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+::selection{background:#b8902f40;color:var(--navy)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.edge{width:min(1180px,calc(100% - 68px));margin-inline:auto}
+
+/* ---- نفس keyframes المنصة (منسوخة بالحرف) ---- */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes wordIn{to{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes underlineIn{to{transform:scaleX(1)}}
+@keyframes navEnter{from{opacity:0;transform:translate(-50%,-35px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes pulse{50%{box-shadow:0 0 0 9px #b8902f14}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes dot{50%{transform:translateY(12px);opacity:.3}}
+
+/* ---- الشريط العلوي: سطر رفيع بخيط ذهبي ---- */
+.masthead{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--gold);animation:rise .8s .1s both}
+.masthead-in{display:flex;align-items:center;gap:30px;height:62px;width:min(1180px,calc(100% - 68px));margin-inline:auto}
+.wordmark{display:flex;align-items:baseline;gap:11px}
+.wm-name{font:700 17px var(--font-head);color:var(--navy)}
+.wm-sub{font:600 9.5px var(--font-body);letter-spacing:.3em;color:var(--gold)}
+.masthead-nav{margin-inline-start:auto;display:flex;gap:28px}
+.masthead-nav a{font:700 12px var(--font-body);letter-spacing:.12em;color:var(--navy);transition:color .25s var(--ease)}
+.masthead-nav a:hover{color:var(--gold)}
+.masthead-cta{display:inline-flex;align-items:center;gap:7px;font:700 12px var(--font-body);letter-spacing:.12em;color:var(--navy);border-bottom:1px solid var(--gold);padding-bottom:4px;transition:color .25s var(--ease)}
+.masthead-cta svg{width:10px;height:10px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.masthead-cta:hover{color:var(--gold)}
+
+/* ---- الرايل الجانبي ---- */
+.rail{position:fixed;top:50%;inset-inline-end:26px;transform:translateY(-50%);display:none;flex-direction:column;gap:28px;z-index:50}
+.rail-line{position:absolute;top:-26px;bottom:-26px;inset-inline-start:-15px;width:1px;background:linear-gradient(180deg,transparent,var(--gold) 22%,var(--gold) 78%,transparent)}
+.rail a{display:flex;align-items:center;gap:9px;font:700 10.5px var(--font-body);letter-spacing:.1em;color:var(--gold);opacity:.72;transition:opacity .25s var(--ease)}
+.rail a b{font:700 10px var(--font-head);color:var(--gold);opacity:.65}
+.rail a:hover{opacity:1}
+@media(min-width:1280px){.rail{display:flex}}
+
+/* ---- شاشة الافتتاح ---- */
+.splash{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0e1b2c;opacity:1;visibility:visible;transition:opacity .5s var(--ease),visibility .5s var(--ease)}
+.splash span{font-family:var(--font-body);font-weight:700;font-size:clamp(27px,4.2vw,50px);letter-spacing:0;color:var(--gold);animation:rise .8s .05s both}
+.splash.is-out{opacity:0;visibility:hidden}
+.splash-skip .splash{display:none}
+@media(prefers-reduced-motion:reduce){.splash{transition:none}}
+
+/* ---- الهيرو ---- */
+.hero{position:relative;background:#0e1b2c;color:var(--bg);padding:104px 0 92px;min-height:74svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hero:before{content:"";position:absolute;top:0;inset-inline:0;height:1px;background:var(--gold);opacity:.5}
+.kicker{margin:0;font:700 11.5px var(--font-body);letter-spacing:.18em;color:var(--gold);opacity:0;animation:rise .9s .25s both}
+.hero-rule{width:88px;height:1px;background:var(--gold);margin:28px 0 38px;transform:scaleX(0);transform-origin:right;animation:underlineIn 1.1s .5s var(--ease) forwards}
+.hero-verse{margin:0;font-family:var(--font-head);font-weight:700;font-size:clamp(27px,5.8vw,78px);line-height:1.74;color:var(--bg);max-width:22ch}
+.hero-verse .line{display:block;overflow:visible;padding-block:4px}
+.hero-verse .word{display:inline-block;opacity:0;transform:translateY(110%) rotate(5deg);animation:wordIn .95s var(--spring) forwards;animation-delay:var(--d)}
+.hero-note{margin:40px 0 0;font:400 13.5px var(--font-body);letter-spacing:.08em;color:#fbf7eea6;opacity:0;animation:rise .8s 1.25s forwards}
+.hero-links{display:flex;flex-wrap:wrap;gap:36px;margin-top:34px;opacity:0;animation:rise .8s 1.45s forwards}
+.hero-links a{font:700 13px var(--font-body);letter-spacing:.1em;color:var(--bg);border-bottom:1px solid var(--gold);padding-bottom:6px;transition:color .25s var(--ease),border-color .25s var(--ease)}
+.hero-links a:hover{color:var(--gold)}
+
+/* ---- الأقسام: شبكة هامش + متن، خيوط ١px ---- */
+.sec{padding:76px 0;border-top:1px solid #e3d9c4}
+.sec-grid{display:grid;grid-template-columns:104px minmax(0,1fr);gap:36px;width:min(1180px,calc(100% - 68px));margin-inline:auto}
+.sec-num{display:flex;align-items:center;gap:10px;font:700 12px var(--font-head);letter-spacing:.16em;color:var(--gold);padding-top:10px}
+.sec-num:after{content:"";flex:1;height:1px;background:var(--gold);opacity:.45}
+.sec-main h2{margin:0;padding-block:4px;font-family:var(--font-body);font-weight:700;font-size:clamp(26px,3.2vw,38px);line-height:1.45;letter-spacing:0;color:var(--navy)}
+.meta{margin:10px 0 0;font:600 12.5px var(--font-body);letter-spacing:.1em;color:#0e1b2c99}
+.links{display:flex;flex-wrap:wrap;gap:34px;margin-top:30px}
+.tlink{display:inline-flex;align-items:center;gap:9px;font:700 13px var(--font-body);letter-spacing:.1em;color:var(--navy);border-bottom:1px solid var(--gold);padding-bottom:6px;transition:color .25s var(--ease),border-color .25s var(--ease)}
+.tlink:hover{color:var(--gold)}
+.tlink svg{width:11px;height:11px;flex:none;fill:none;stroke:var(--gold);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- فهرس الشعراء ---- */
+.poem-toc{display:flex;flex-wrap:wrap;margin:34px 0 0;border-top:1px solid #e3d9c4}
+.poem-toc a{display:flex;align-items:center;gap:11px;padding:16px 26px;font:700 12.5px var(--font-body);color:var(--navy);border-inline-start:1px solid #e3d9c4;transition:color .25s var(--ease)}
+.poem-toc a:first-child{border-inline-start:0;padding-inline-start:0}
+.poem-toc a b{font:700 10px var(--font-head);color:var(--gold)}
+.poem-toc a:hover{color:var(--gold)}
+
+.meta .cnt{font-family:"Amiri",serif;font-weight:700;font-size:1.22em;letter-spacing:0;vertical-align:-.05em;color:var(--navy);opacity:.85}
+
+/* ---- القصايد ---- */
+.poets{margin-top:8px}
+.poem{display:grid;grid-template-columns:118px minmax(0,1fr);gap:30px;padding:52px 0;border-top:1px solid #e3d9c4;width:min(1180px,calc(100% - 68px));margin-inline:auto}
+.poem:first-child{border-top:0;padding-top:34px}
+.poem-num{align-self:start;font-family:"Amiri",serif;font-weight:700;font-size:clamp(58px,6.6vw,96px);line-height:.8;color:var(--gold);opacity:.45;border-bottom:1px solid currentColor;padding-bottom:14px}
+.poem-body h3{margin:0 0 18px;font:700 clamp(17px,2vw,21px) var(--font-body);line-height:1.6;color:var(--navy)}
+.verses{list-style:none;margin:0;padding:0}
+.verses li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid #e3d9c4}
+.verses li:last-child{border-bottom:0}
+.vnum{font:700 11px var(--font-body);letter-spacing:.06em;color:var(--gold);padding-top:8px}
+.vtext{font:400 17px/2.05 var(--font-body);color:var(--navy)}
+
+/* ---- الفيديو ---- */
+.frame{border:1px solid var(--gold);margin:32px 0 0;max-width:620px;background:#0e1b2c}
+.frame video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;background:#0e1b2c}
+.note{margin:20px 0 0;font:400 13px var(--font-body);letter-spacing:.04em;color:#0e1b2c99}
+
+/* ---- الشروح ---- */
+.sharh{display:grid;grid-template-columns:1fr 1fr;margin-top:4px}
+.sharh article{padding:0 38px}
+.sharh article:first-child{border-inline-end:1px solid #e3d9c4;padding-inline-start:0}
+.sharh article:last-child{padding-inline-end:0}
+.sharh h3{margin:0;font:700 clamp(17px,2vw,21px) var(--font-body);line-height:1.6;color:var(--navy)}
+.sharh .links{margin-top:24px;gap:28px}
+
+/* ---- التذييل ---- */
+footer{border-top:1px solid var(--gold);padding:34px 0 46px}
+.foot-in{display:flex;align-items:center;justify-content:space-between;gap:20px;width:min(1180px,calc(100% - 68px));margin-inline:auto}
+.sign{font:700 12px var(--font-body);letter-spacing:.06em;color:var(--navy)}
+.foot-mark{font:700 10px var(--font-head);letter-spacing:.08em;color:var(--gold)}
+
+/* ---- الظهور عند التمرير: نفس قيم حركة المنصة ---- */
+.motion .reveal{opacity:0;transform:translateY(48px) scale(.96);transition:opacity .9s var(--ease),transform .9s var(--spring);transition-delay:var(--delay,0s)}
+.motion .reveal.in{opacity:1;transform:none}
+.rvfail .reveal{opacity:1!important;transform:none!important}
+
+/* ---- الاستجابة ---- */
+@media(max-width:900px){
+ .sharh{grid-template-columns:1fr}
+ .sharh article{padding:0}
+ .sharh article:first-child{border-inline-end:0;border-bottom:1px solid #e3d9c4;padding-bottom:34px;margin-bottom:34px}
+ .poem{grid-template-columns:78px minmax(0,1fr);gap:20px}
+ .sec-grid{grid-template-columns:1fr;gap:14px}
+ .sec-num{padding-top:0}
+}
+@media(max-width:700px){
+ .edge,.masthead-in,.sec-grid,.poem,.foot-in{width:calc(100% - 40px)}
+ .masthead-in{height:56px;gap:14px}
+ .wm-sub{display:none}
+ .masthead-nav{gap:16px;margin-inline-start:auto}
+ .masthead-nav a{font-size:11px;letter-spacing:.06em}
+ .masthead-cta{display:none}
+ .hero{min-height:0;padding:88px 0 62px}
+ .hero-verse{font-size:clamp(24px,7.4vw,38px);line-height:1.92;max-width:100%}
+ .sec-num{padding-top:0}
+ .sec-num:after{max-width:56px;flex:none}
+ .hero-note{font-size:12.5px;letter-spacing:.04em}
+ .hero-links{gap:24px}
+ .sec{padding:56px 0}
+ .sec-main h2{font-size:27px;line-height:1.5;padding-block:6px}
+ .sec-num{margin-bottom:2px}
+ .poem{padding:38px 0;grid-template-columns:1fr;gap:6px}
+ .poem-num{font-size:52px;opacity:.32;line-height:1}
+ .verses li{grid-template-columns:32px minmax(0,1fr);gap:10px;padding:10px 0}
+ .vtext{font-size:15.5px;line-height:2}
+ .poem-toc{display:grid;grid-template-columns:1fr 1fr}
+ .poem-toc a{padding:13px 14px;font-size:12px;border-inline-start:0}
+ .poem-toc a:nth-child(even){border-inline-start:1px solid #e3d9c4}
+ .poem-toc a:nth-child(n+3){border-top:1px solid #e3d9c4}
+ .poem-toc a:first-child{padding-inline-start:0}
+ .foot-in{flex-direction:column;align-items:flex-start;gap:10px}
+}
